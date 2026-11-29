@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  body: string;
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const { title, body, primaryHref, primaryLabel, secondaryHref, secondaryLabel } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>{title}</h2>
+        <p>{body}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--light" href={primaryHref}>
+          {primaryLabel}
+          <Icon name="arrow" size={16} />
+        </a>
+        {
+          secondaryHref && secondaryLabel && (
+            <a class="btn btn--outline" href={secondaryHref}>
+              {secondaryLabel}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

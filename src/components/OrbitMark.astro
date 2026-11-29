@@ -1,0 +1,96 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['orbit', className]}
+  viewBox="0 0 480 480"
+  fill="none"
+  role="img"
+  aria-labelledby="orbit-title"
+>
+  <title id="orbit-title">An abstract orbital diagram in sky blue and green, representing the overlap of physics and software.</title>
+  <defs>
+    <linearGradient id="orbit-grad" x1="60" y1="40" x2="420" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e90d6" />
+      <stop offset="1" stop-color="#2db47a" />
+    </linearGradient>
+    <radialGradient id="orbit-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2db47a" stop-opacity="0.16" />
+      <stop offset="0.55" stop-color="#1e90d6" stop-opacity="0.09" />
+      <stop offset="1" stop-color="#1e90d6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbit-disc" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#1e90d6" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#2db47a" stop-opacity="0.16" />
+    </radialGradient>
+  </defs>
+
+  <!-- Soft atmosphere -->
+  <circle cx="240" cy="240" r="212" fill="url(#orbit-halo)" />
+
+  <!-- Static guide rings -->
+  <g stroke="rgba(10,33,53,0.13)" stroke-width="1">
+    <circle cx="240" cy="240" r="196" stroke-dasharray="2 9" />
+    <circle cx="240" cy="240" r="150" />
+    <circle cx="240" cy="240" r="104" stroke-dasharray="1 7" />
+  </g>
+
+  <!-- Crosshair ticks -->
+  <g stroke="rgba(10,33,53,0.22)" stroke-width="1.4" stroke-linecap="round">
+    <path d="M240 22v16M240 442v16M22 240h16M442 240h16" />
+  </g>
+
+  <!-- Rotating arcs and orbits -->
+  <g class="spin-slow">
+    <circle
+      cx="240"
+      cy="240"
+      r="196"
+      stroke="url(#orbit-grad)"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-dasharray="164 1068"
+      opacity="0.9"
+    />
+  </g>
+
+  <g class="spin-mid" stroke="url(#orbit-grad)" stroke-width="1.2" opacity="0.5">
+    <ellipse cx="240" cy="240" rx="188" ry="70" transform="rotate(-28 240 240)" />
+  </g>
+
+  <g class="spin-reverse" stroke="url(#orbit-grad)" stroke-width="1.2" opacity="0.38">
+    <ellipse cx="240" cy="240" rx="188" ry="70" transform="rotate(36 240 240)" />
+  </g>
+
+  <!-- Orbiting particles -->
+  <g class="spin-slow">
+    <circle cx="240" cy="44" r="10" fill="#1e90d6" opacity="0.16" />
+    <circle cx="240" cy="44" r="4.6" fill="#1e90d6" />
+  </g>
+  <g class="spin-reverse">
+    <circle cx="428" cy="240" r="3.8" fill="#2db47a" />
+  </g>
+  <g class="spin-mid">
+    <circle cx="240" cy="90" r="3" fill="#1476b6" opacity="0.8" />
+  </g>
+
+  <!-- Nucleus -->
+  <circle cx="240" cy="240" r="70" fill="#ffffff" opacity="0.72" />
+  <circle cx="240" cy="240" r="64" fill="#ffffff" stroke="rgba(10,33,53,0.09)" />
+  <circle cx="240" cy="240" r="64" fill="url(#orbit-disc)" />
+  <text
+    x="240"
+    y="242"
+    text-anchor="middle"
+    dominant-baseline="central"
+    font-family="'Instrument Serif', Georgia, serif"
+    font-size="56"
+    fill="url(#orbit-grad)"
+  >K</text>
+  <circle cx="240" cy="174" r="3.4" fill="#2db47a" />
+</svg>

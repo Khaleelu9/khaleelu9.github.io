@@ -1,0 +1,20 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  title: string;
+  lead?: string;
+  split?: boolean;
+  id?: string;
+}
+
+const { index, label, title, lead, split = false, id } = Astro.props;
+---
+
+<div class:list={['section-head', { 'section-head--split': split && lead }]} data-reveal>
+  <div class="section-head-main">
+    <p class="eyebrow"><span class="eyebrow-index">{index}</span> {label}</p>
+    <h2 class="section-title" id={id} set:html={title} />
+  </div>
+  {lead && <p class="section-lead">{lead}</p>}
+</div>

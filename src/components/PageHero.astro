@@ -1,0 +1,21 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  title: string;
+  lead?: string;
+}
+
+const { index, label, title, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-inner">
+      <p class="eyebrow"><span class="eyebrow-index">{index}</span> {label}</p>
+      <h1 set:html={title} />
+      {lead && <p class="page-lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

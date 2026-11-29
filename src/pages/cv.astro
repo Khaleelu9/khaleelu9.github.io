@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { cv, experience, projects, site, strengths } from '../data/site';
+
+const project = projects[0];
+---
+
+<BaseLayout
+  title="Curriculum vitae (CV)"
+  description="A printable one-page CV for Khaleelu9 — physics student, software builder and AI researcher in progress."
+>
+  <PageHero
+    index="07"
+    label="Curriculum vitae"
+    title="One page, <em>no padding</em>."
+    lead="The same confirmed facts as the rest of the site, arranged for a quick read. Use the print button to save a clean PDF."
+  />
+
+  <section class="section section--tight cv-shell">
+    <div class="wrap">
+      <div class="cv-toolbar no-print">
+        <p>Printing gives a clean A4 document. Choose “Save as PDF” in the print dialog.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn--primary btn--small" type="button" data-print>
+            <Icon name="print" size={15} />
+            Print / save as PDF
+          </button>
+          <a class="btn btn--ghost btn--small" href="/contact">Contact</a>
+        </div>
+      </div>
+
+      <article class="cv-paper" aria-label="Curriculum vitae">
+        <header class="cv-head">
+          <h2 class="cv-name">{site.name}</h2>
+          <p class="cv-role">Physics student · Software &amp; artificial intelligence</p>
+          <div class="cv-contact">
+            <span>Nigeria</span>
+            <a href={site.github} target="_blank" rel="me noopener noreferrer">github.com/{site.githubHandle}</a>
+            <span>Personal site: this website</span>
+          </div>
+        </header>
+
+        <section class="cv-section">
+          <h2>Profile</h2>
+          <p>{cv.profile}</p>
+        </section>
+
+        <section class="cv-section">
+          <h2>Education</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>Undergraduate study in Physics</h3>
+              <span>In progress</span>
+            </div>
+            <p class="cv-entry-sub">Nigeria</p>
+            <ul class="cv-list">
+              <li>Coursework grounding in mechanics, fields, measurement and experimental method.</li>
+              <li>Growing interest in instrumentation, computation and simulation.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2>Experience</h2>
+          {
+            experience.map((item) => (
+              <div class="cv-entry" style="margin-bottom: 14px;">
+                <div class="cv-entry-head">
+                  <h3>{item.role}</h3>
+                  <span>{item.status}</span>
+                </div>
+                <p class="cv-entry-sub">
+                  {item.org}{item.location ? ` · ${item.location}` : ''} — {item.type}
+                </p>
+                <ul class="cv-list">
+                  {item.points.slice(0, 3).map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h2>Technical skills</h2>
+          <dl>
+            <div class="cv-skill-row">
+              <dt>Languages</dt>
+              <dd>Python, JavaScript, Node.js — regular use. HTML &amp; CSS — actively learning.</dd>
+            </div>
+            <div class="cv-skill-row">
+              <dt>Tools</dt>
+              <dd>Git &amp; GitHub, VS Code, PowerShell and command-line workflows.</dd>
+            </div>
+            <div class="cv-skill-row">
+              <dt>AI &amp; integration</dt>
+              <dd>AI agent concepts, LLM application design and OAuth/API planning — learning.</dd>
+            </div>
+            <div class="cv-skill-row">
+              <dt>Laboratory</dt>
+              <dd>XRF and XRD analysis workflows, sample handling and technical records (SIWES exposure).</dd>
+            </div>
+            <div class="cv-skill-row">
+              <dt>Working strengths</dt>
+              <dd>{strengths.join(' · ')}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="cv-section">
+          <h2>Selected project</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>{project.name}</h3>
+              <span>{project.status}</span>
+            </div>
+            <p class="cv-entry-sub">Personal project · Python, JavaScript/Node.js, OAuth, AI agents</p>
+            <ul class="cv-list">
+              <li>{project.summary}</li>
+              <li>Building the local application, public website and developer-platform integration plan.</li>
+              <li>Repository: github.com/Khaleelu9/jabir-social</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2>Interests</h2>
+          <p>
+            Artificial intelligence and agents, software engineering, cybersecurity, physics,
+            geopolitics, philosophy, and hiking.
+          </p>
+        </section>
+
+        <p class="cv-note">
+          Last updated {cv.updated}. Prepared from confirmed information only. References and formal
+          documentation are available on request.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

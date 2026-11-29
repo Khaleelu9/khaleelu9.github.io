@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { levelLabels, skillGroups, strengths } from '../data/site';
+---
+
+<BaseLayout
+  title="Skills"
+  description="An honest, self-assessed overview of the languages, tools and scientific techniques Khaleelu9 uses — from regular practice to active learning."
+>
+  <PageHero
+    index="03"
+    label="Skills"
+    title="A clear picture, not a <em>sales pitch</em>."
+    lead="Every label here reflects how I actually use a tool today. Where I am still learning, I say so — overstating ability only creates problems later."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="legend" data-reveal>
+        <span><i class="l-building" aria-hidden="true"></i>{levelLabels.building} — regular, real use</span>
+        <span><i class="l-working" aria-hidden="true"></i>{levelLabels.working} — applied with reference</span>
+        <span><i class="l-learning" aria-hidden="true"></i>{levelLabels.learning} — actively studying</span>
+        <span><i class="l-exposure" aria-hidden="true"></i>{levelLabels.exposure} — seen in professional practice</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="toolkit">
+    <div class="wrap">
+      <h2 class="sr-only" id="toolkit">Technical toolkit</h2>
+      <div class="skill-groups">
+        {
+          skillGroups.map((group) => (
+            <article class="card skill-group" data-reveal>
+              <h2>{group.title}</h2>
+              <p>{group.note}</p>
+              <div class="skill-list">
+                {group.items.map((item) => (
+                  <div class="skill">
+                    <span class="skill-name">{item.name}</span>
+                    <span class:list={['level', `level--${item.level}`]}>{levelLabels[item.level]}</span>
+                    <span class="skill-detail">{item.detail}</span>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="strengths">
+    <div class="wrap">
+      <SectionHead
+        id="strengths"
+        index="04"
+        label="Beyond the stack"
+        title="Habits that transfer."
+        lead="Tools change. These are the parts of how I work that I expect to keep."
+      />
+      <div class="strength-row" data-reveal>
+        {strengths.map((strength) => <span class="strength">{strength}</span>)}
+      </div>
+
+      <p class="note" style="margin-top: 28px; max-width: 70ch;">
+        These levels are self-assessed and deliberately conservative. “Professional exposure” means I
+        observed and supported work under supervision during industrial training — not that I claim
+        independent instrument operation.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Skills are only interesting when they produce something."
+    body="Jabir Social Research is where most of this comes together — a privacy-conscious AI assistant currently under development."
+    primaryHref="/projects"
+    primaryLabel="See the project"
+    secondaryHref="/cv"
+    secondaryLabel="View the CV"
+  />
+</BaseLayout>

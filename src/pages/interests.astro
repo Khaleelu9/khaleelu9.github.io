@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { interests, learningBoard } from '../data/site';
+---
+
+<BaseLayout
+  title="Interests & learning"
+  description="The subjects that keep Khaleelu9 curious: artificial intelligence, software, cybersecurity, physics, geopolitics, philosophy and exploration."
+>
+  <PageHero
+    index="05"
+    label="Interests & learning"
+    title="A wide curiosity, <em>deliberately</em>."
+    lead="Physics is the degree. Software is the craft. The rest is what makes either of them worth doing: context, ethics and a reason to keep asking questions."
+  />
+
+  <section class="section section--tight" aria-labelledby="subjects">
+    <div class="wrap">
+      <h2 class="sr-only" id="subjects">Subjects I follow</h2>
+      <div class="interest-grid">
+        {
+          interests.map((interest) => (
+            <article class="card card--hover interest" data-reveal>
+              <span class="icon-tile" aria-hidden="true"><Icon name={interest.icon} size={18} /></span>
+              <h3>{interest.title}</h3>
+              <p>{interest.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="learning-board">
+    <div class="wrap">
+      <SectionHead
+        id="learning-board"
+        index="06"
+        label="Learning board"
+        title="What I am studying, building and circling next."
+        lead="A working list, not a syllabus. It changes as the work does."
+      />
+
+      <div class="board">
+        {
+          learningBoard.map((column) => (
+            <article class="card board-col" data-reveal>
+              <h2>{column.title}</h2>
+              <ul>
+                {column.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="note" style="margin-top: 24px; max-width: 70ch;">
+        This page is designed to grow. New subjects, reading notes and small experiments will be added
+        as they become worth sharing — without turning the site into a diary.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Reading something interesting?"
+    body="I like recommendations that are specific: a paper, a book, a tool, a question worth sitting with."
+    primaryHref="/contact"
+    primaryLabel="Send it via GitHub"
+    secondaryHref="/about"
+    secondaryLabel="More about me"
+  />
+</BaseLayout>

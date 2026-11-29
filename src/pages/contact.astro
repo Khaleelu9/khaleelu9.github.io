@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact, site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="How to reach Khaleelu9 — GitHub, professional enquiries and what kinds of conversations are welcome."
+>
+  <PageHero
+    index="06"
+    label="Contact"
+    title="A real person, <em>reachable</em>."
+    lead={contact.intro}
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="contact-grid">
+        <article class="card contact-card github-card" data-reveal>
+          <span class="icon-tile" aria-hidden="true"><Icon name="github" size={22} /></span>
+          <h2>GitHub is the front door.</h2>
+          <p>
+            Code, project issues and the most reliable way to start a conversation. If you are writing
+            about a specific project, an issue on that repository is the best place to begin.
+          </p>
+          <a class="github-handle" href={site.github} target="_blank" rel="me noopener noreferrer">
+            <Icon name="github" size={20} />
+            @{site.githubHandle}
+            <Icon name="external" size={14} />
+          </a>
+          <p style="font-size: 0.84rem;">
+            Replies may take a few days during term time. Everything is read.
+          </p>
+        </article>
+
+        <article class="card contact-card" data-reveal>
+          <h2>What I am open to</h2>
+          <ul class="contact-open">
+            {contact.openTo.map((item) => <li>{item}</li>)}
+          </ul>
+          <div class="divider" style="height: 1px; background: var(--line); margin: 4px 0;"></div>
+          <a class="text-link" href="/cv">
+            View the printable CV
+            <Icon name="arrow" size={14} />
+          </a>
+        </article>
+      </div>
+
+      <div class="contact-note" style="margin-top: 22px;" data-reveal>
+        <strong style="color: var(--ink); font-weight: 600;">A note on email.</strong>
+        {contact.note}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="elsewhere">
+    <div class="wrap">
+      <h2 class="sr-only" id="elsewhere">Elsewhere online</h2>
+      <div class="detail-grid">
+        <article class="card mini-card" data-reveal>
+          <h3>GitHub profile</h3>
+          <p>Repositories, commits and the public history of what I am learning.</p>
+          <a class="text-link" href={site.github} target="_blank" rel="me noopener noreferrer">
+            github.com/{site.githubHandle}
+            <Icon name="external" size={14} />
+          </a>
+        </article>
+
+        <article class="card mini-card" data-reveal>
+          <h3>Jabir Social Research</h3>
+          <p>The public repository for my main project, including its documentation and issues.</p>
+          <a
+            class="text-link"
+            href="https://github.com/Khaleelu9/jabir-social"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open repository
+            <Icon name="external" size={14} />
+          </a>
+        </article>
+
+        <article class="card mini-card" data-reveal>
+          <h3>For organizations</h3>
+          <p>
+            If you need a CV, a short introduction, or details for a developer-platform review, start
+            on GitHub and say what you need. Documents can be shared directly.
+          </p>
+          <a class="text-link" href="/cv">
+            Printable CV
+            <Icon name="arrow" size={14} />
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

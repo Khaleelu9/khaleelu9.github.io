@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { aboutParagraphs, principles, site } from '../data/site';
+---
+
+<BaseLayout
+  title="About"
+  description="About Khaleelu9 — a physics student in Nigeria working across software, artificial intelligence and scientific measurement."
+>
+  <PageHero
+    index="01"
+    label="About"
+    title="Curiosity, <em>applied</em>."
+    lead="I am less interested in looking impressive than in becoming genuinely capable. This page is the honest version: what I have studied, what I have built, and how I work."
+  />
+
+  <section class="section section--tight" aria-labelledby="story">
+    <div class="wrap about-grid">
+      <div>
+        <h2 class="sr-only" id="story">My background</h2>
+        <div class="prose" data-reveal>
+          {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+
+      <aside class="card side-card" aria-label="At a glance" data-reveal>
+        <h2>At a glance</h2>
+        <dl class="side-list">
+          <div>
+            <dt>Based in</dt>
+            <dd>Nigeria</dd>
+          </div>
+          <div>
+            <dt>Studying</dt>
+            <dd>Physics</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Software, AI and computer systems</dd>
+          </div>
+          <div>
+            <dt>Building</dt>
+            <dd>Jabir Social Research</dd>
+          </div>
+          <div>
+            <dt>Learning</dt>
+            <dd>Web development, AI agents, security</dd>
+          </div>
+        </dl>
+        <div class="divider"></div>
+        <a class="text-link" href={site.github} target="_blank" rel="me noopener noreferrer">
+          GitHub — @{site.githubHandle}
+          <Icon name="external" size={14} />
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="education">
+    <div class="wrap">
+      <SectionHead
+        id="education"
+        index="02"
+        label="Education"
+        title="Physics, in progress."
+        lead="A degree that trains precision, patience and the habit of checking assumptions."
+      />
+
+      <div class="edu-card" data-reveal>
+        <p class="edu-meta">Undergraduate · Nigeria</p>
+        <h3>Physics</h3>
+        <p>
+          Physics is where I learned to work with models, units, uncertainty and evidence. It rewards
+          the habit of asking what is actually true rather than what sounds convincing. I am especially
+          interested in the point where physical reasoning meets computation — instrumentation, data
+          and simulation.
+        </p>
+      </div>
+
+      <p class="note" style="margin-top: 20px;">
+        Alongside coursework, most of my technical education is self-directed: documentation, small
+        projects, and the slower work of fixing what breaks.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="how-i-work">
+    <div class="wrap">
+      <SectionHead
+        id="how-i-work"
+        index="03"
+        label="How I work"
+        title="Four rules I try to keep."
+        lead="Not slogans — the standards I use to judge my own work."
+      />
+
+      <div class="principles-grid">
+        {
+          principles.map((principle, i) => (
+            <article class="card principle" data-reveal>
+              <span class="principle-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="The rest of the site is the evidence."
+    body="Experience, skills and the project I am building — with the limits stated plainly."
+    primaryHref="/experience"
+    primaryLabel="See my experience"
+    secondaryHref="/contact"
+    secondaryLabel="Contact"
+  />
+</BaseLayout>

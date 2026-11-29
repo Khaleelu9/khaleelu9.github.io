@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy"
+  description="Privacy policy for this personal website: no analytics, no advertising, no tracking cookies and self-hosted fonts."
+>
+  <PageHero
+    index="08"
+    label="Privacy"
+    title="A small site with a <em>small footprint</em>."
+    lead="This website is a static collection of pages. It does not try to profile you, and it does not need your data to work."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap-narrow">
+      <p class="legal-updated">Last updated: November 2026</p>
+
+      <div class="legal" style="margin-top: 22px;">
+        <h2>The short version</h2>
+        <ul>
+          <li>No analytics, advertising or tracking scripts.</li>
+          <li>No cookies are set by this website.</li>
+          <li>No accounts, comments or contact forms — so there is no form data to store.</li>
+          <li>Fonts are served from this domain, not from a third-party font service.</li>
+        </ul>
+
+        <h2>Information this site collects</h2>
+        <p>
+          The site itself does not collect personal information. There are no cookies, no local storage
+          used for tracking, no fingerprinting and no embedded third-party widgets.
+        </p>
+        <p>
+          Like almost every website, the hosting infrastructure that serves these pages may record
+          standard technical information — such as an IP address, browser user agent and the page
+          requested — in server logs for security and reliability. Those logs are controlled by the
+          hosting provider, not by this site, and are not used here to build profiles or measure
+          individuals.
+        </p>
+
+        <h2>External links</h2>
+        <p>
+          Links to GitHub and other external sites are provided for convenience. Once you follow one,
+          you are subject to that platform's privacy policy. This site does not control those services
+          and does not receive data from them.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          There is no contact form and no email address published on this site yet. Contact happens
+          through GitHub, where GitHub's own privacy terms apply. If a direct email address is added
+          later, this policy will be updated at the same time.
+        </p>
+
+        <h2>Children</h2>
+        <p>
+          This site is a professional and educational profile. It is not directed at children under 13
+          and does not knowingly collect information from them.
+        </p>
+
+        <h2>Your choices and rights</h2>
+        <p>
+          Because this site does not collect personal data, there is normally nothing to access, correct
+          or delete here. If you believe something published on this site about you is inaccurate, you
+          can raise it through <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          and it will be reviewed.
+        </p>
+
+        <h2>Changes to this policy</h2>
+        <p>
+          If the site later adds analytics, a contact form or other data-processing features, this page
+          will be updated before those features go live, and the date above will change.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+{
+  "name": "khaleelu9-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal website — physics, software and AI. Static site built with Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "verify": "npm run build && npm run check && npm run check:contrast",
+    "assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-assets.ps1"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "engines": {
+    "node": ">=18.17.1"
+  }
+}

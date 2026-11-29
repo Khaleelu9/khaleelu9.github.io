@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { experience } from '../data/site';
+---
+
+<BaseLayout
+  title="Experience"
+  description="Industrial training at the Nigerian Geological Agency, mathematics tutoring, and self-directed software work."
+>
+  <PageHero
+    index="02"
+    label="Experience"
+    title="Where theory met <em>practice</em>."
+    lead="A geological laboratory, a classroom, and a laptop at night. Different environments, same lesson: careful work compounds."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="timeline">
+        {
+          experience.map((item) => (
+            <article class="card timeline-item" data-reveal>
+              <div class="timeline-aside">
+                <p class="timeline-type">{item.type}</p>
+                <p class="timeline-org">{item.org}</p>
+                {item.location && <p class="timeline-loc">{item.location}</p>}
+              </div>
+
+              <div class="timeline-main">
+                <div class="timeline-head">
+                  <h2>{item.role}</h2>
+                  {item.status && <span class="badge badge--neutral">{item.status}</span>}
+                </div>
+
+                <p class="timeline-summary">{item.summary}</p>
+
+                <ul class="bullet-list">
+                  {item.points.map((point) => <li>{point}</li>)}
+                </ul>
+
+                <div class="tag-row" style="margin: 4px 0 0;">
+                  {item.tags.map((tag) => <span class="tag">{tag}</span>)}
+                </div>
+
+                <p class="takeaway">
+                  <Icon name="spark" size={16} />
+                  <span><strong>What it taught me.</strong> {item.takeaway}</span>
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="note" style="margin-top: 24px;">
+        Dates and formal role titles are omitted where records are still being confirmed. Nothing on
+        this page is embellished to fill a gap.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Want the one-page version?"
+    body="A printable CV built from the same confirmed information, ready for a print dialog or PDF export."
+    primaryHref="/cv"
+    primaryLabel="Open the CV"
+    secondaryHref="/skills"
+    secondaryLabel="Skills in detail"
+  />
+</BaseLayout>

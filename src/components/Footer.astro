@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { footerNav, legalNav, site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label={`${site.name} — home`}>
+          <span class="brand-mark" aria-hidden="true">{site.monogram}</span>
+          <span class="brand-name">{site.name}</span>
+        </a>
+        <p class="footer-tagline">{site.tagline}</p>
+        <p class="footer-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          Building in public, carefully.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <ul>
+          {footerNav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Elsewhere</h2>
+        <ul>
+          <li>
+            <a href={site.github} target="_blank" rel="me noopener noreferrer">
+              GitHub <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Khaleelu9/jabir-social" target="_blank" rel="noopener noreferrer">
+              Jabir repository <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Site</h2>
+        <ul>
+          {legalNav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.name}. Built with care, not trackers.</p>
+      <div class="footer-legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href={site.github} target="_blank" rel="noopener noreferrer">
+          GitHub <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

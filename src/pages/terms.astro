@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms of use"
+  description="Terms of use for this personal website — content ownership, accuracy, external links and acceptable use."
+>
+  <PageHero
+    index="09"
+    label="Terms"
+    title="Clear terms, <em>plainly written</em>."
+    lead="This is a personal website, not a product with a service contract. These terms explain what you can expect and what you may do with the content."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap-narrow">
+      <p class="legal-updated">Last updated: November 2026</p>
+
+      <div class="legal" style="margin-top: 22px;">
+        <h2>Using this site</h2>
+        <p>
+          By browsing this website you agree to these terms. If you do not agree with them, please do
+          not use the site. The site is provided for information about my background, work and
+          interests.
+        </p>
+
+        <h2>Content and ownership</h2>
+        <p>
+          The text, design, layout and original graphics on this site are © {new Date().getFullYear()}
+          {site.name}, unless stated otherwise. You are welcome to read, link to and share pages. Short
+          quotations with clear attribution are fine. Republishing substantial portions, presenting
+          the content as your own, or using it to imply an endorsement or affiliation is not.
+        </p>
+        <p>
+          Code samples and open-source projects referenced here may be governed by their own licences,
+          which take precedence for that code.
+        </p>
+
+        <h2>Accuracy and status of information</h2>
+        <p>
+          I try to keep this site accurate and current, but details can change. Projects described as
+          “in development” are exactly that — unfinished, subject to change, and not commitments to
+          deliver a feature, release date or level of support.
+        </p>
+        <p>
+          The site is provided “as is”, without warranties of any kind, express or implied, including
+          fitness for a particular purpose or uninterrupted availability.
+        </p>
+
+        <h2>No professional advice</h2>
+        <p>
+          Nothing on this site is legal, financial, medical or other professional advice. Technical
+          notes describe personal learning and experimentation, not guaranteed guidance for your own
+          systems.
+        </p>
+
+        <h2>External links</h2>
+        <p>
+          Links to GitHub, repositories and other websites are provided for reference. I do not control
+          their content, availability or security, and including a link does not imply endorsement of
+          everything found there.
+        </p>
+
+        <h2>Acceptable use</h2>
+        <ul>
+          <li>Do not attempt to disrupt, overload or gain unauthorised access to the site or its hosting.</li>
+          <li>Do not misrepresent this site or its content as your own work or as an official affiliation.</li>
+          <li>Do not use the content in a way that is unlawful, deceptive or harmful.</li>
+        </ul>
+
+        <h2>Limitation of liability</h2>
+        <p>
+          To the extent permitted by law, I am not liable for any loss or damage arising from the use
+          of this site or reliance on its content. You use the site at your own discretion.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          These terms may be updated as the site evolves. The date at the top of this page shows the
+          most recent revision. Continued use after a change means you accept the updated terms.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about these terms can be raised through
+          <a href={site.github} target="_blank" rel="noopener noreferrer"> GitHub</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
