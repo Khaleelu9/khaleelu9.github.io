@@ -127,7 +127,7 @@ function New-SocialImage {
   $g.DrawString('IA', $markFont, [System.Drawing.Brushes]::White, [System.Drawing.RectangleF]::new(80, 72, 44, 44), $kFormat)
 
   $mono = [System.Drawing.Font]::new('Consolas', [single]17, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-  $g.DrawString('Ibrahim Rufai Ahmad', $mono, $navyBrush, 138, 80)
+  $g.DrawString("Ibrahim Ahmad Rufa'i", $mono, $navyBrush, 138, 80)
 
   # Eyebrow
   $eyebrowFont = [System.Drawing.Font]::new('Consolas', [single]15, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)

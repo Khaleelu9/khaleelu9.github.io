@@ -1,4 +1,4 @@
-# Ibrahim Rufai Ahmad — personal website
+# Ibrahim Ahmad Rufa'i — personal website
 
 A fast, static personal website for an AI training data contributor, Hausa language specialist and
 B.Sc. Physics student. Built with [Astro](https://astro.build), no client-side framework, no
@@ -222,5 +222,5 @@ No testimonials, metrics, awards or client claims are invented. Anything unconfi
 omitted or described as “in development”. See **`PROFILE_QUESTIONS.md`** for the outstanding
 information and the exact place to add it.
 
-Site content © Ibrahim Rufai Ahmad. Fonts are licensed under the SIL Open Font License; licence
+Site content © Ibrahim Ahmad Rufa'i. Fonts are licensed under the SIL Open Font License; licence
 files are in `public/fonts/`.

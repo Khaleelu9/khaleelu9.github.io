@@ -8,7 +8,7 @@
 
 export const site = {
   /** Full name as it appears on the CV. */
-  name: 'Ibrahim Rufai Ahmad',
+  name: "Ibrahim Ahmad Rufa'i",
   /** Used for the logo tile, favicon and orbit mark. */
   monogram: 'IA',
   /** Short line used under the wordmark in the footer. */
@@ -19,7 +19,7 @@ export const site = {
   headlineRole:
     'AI Training Data Contributor · Hausa Language Specialist · Data Annotation & Quality Assurance',
   description:
-    'Personal website of Ibrahim Rufai Ahmad — AI training data contributor, native Hausa speaker and B.Sc. Physics student in Kaduna State, Nigeria.',
+    "Personal website of Ibrahim Ahmad Rufa'i — AI training data contributor, native Hausa speaker and B.Sc. Physics student in Kaduna State, Nigeria.",
   location: 'Kaduna State, Nigeria',
   /** Change this once a custom domain is connected. */
   url: 'https://khaleelu9.github.io',
@@ -156,7 +156,7 @@ export const currently = [
 /* ------------------------------------------------------------------ */
 
 export const aboutParagraphs = [
-  'I am Ibrahim Rufai Ahmad, a physics student at Ahmadu Bello University, Zaria, and an AI training data contributor working remotely from Kaduna State, Nigeria. I like work where the standard is written down, the reasoning is checkable, and the result has to hold up outside the classroom.',
+  "I am Ibrahim Ahmad Rufa'i, a physics student at Ahmadu Bello University, Zaria, and an AI training data contributor working remotely from Kaduna State, Nigeria. I like work where the standard is written down, the reasoning is checkable, and the result has to hold up outside the classroom.",
   'Since May 2026 I have worked with Hypa Intelligence on multilingual annotation, AI response evaluation, audio data collection and quality assurance. As a native Hausa speaker with professional English and conversational Arabic, I can work across languages while applying project rubrics consistently across large batches.',
   'My B.Sc. Physics course at Ahmadu Bello University, Zaria, Kaduna State is currently at 300 level, with expected graduation in 2028. It develops quantitative problem solving, data interpretation and analytical reasoning — especially useful when information is ambiguous or incomplete. Earlier, during an industrial training placement (SIWES) at the Nigerian Geological Agency in Kaduna, I was exposed to XRF/XRD workflows, drilling activities and the discipline of technical records.',
   'Alongside contracted work I build Jabir Social Research, a privacy-conscious AI assistant under development, and tutor primary and junior-secondary learners in mathematics. I read about geopolitics and philosophy, and go hiking when I can. I would rather understand a small number of things deeply than collect certificates.',

@@ -16,7 +16,7 @@ below are grouped by impact.
 
 | # | Detail now used on the site | Source | Still needs confirmation? |
 | --- | --- | --- | --- |
-| A1 | Display name **“Ibrahim Rufai Ahmad”**, monogram **“IA”** | CV | No |
+| A1 | Display name **“Ibrahim Ahmad Rufa'i”**, monogram **“IA”** | Your correction | No |
 | A2 | Site URL `https://khaleelu9.github.io` (placeholder) | Existing config | Yes — publishing decision |
 | A3 | Location **“Kaduna State, Nigeria”**, WAT (UTC+1) | CV | No |
 | A4 | Primary email **`iahmadruai635@gmail.com`** | Your message | **Yes — see section 7** |
@@ -45,7 +45,7 @@ The CV headline is now used as the role line:
 > AI Training Data Contributor · Hausa Language Specialist · Data Annotation & Quality Assurance
 
 1. Keep that exact wording, or prefer a shorter public-facing version?
-2. Is “Ibrahim Ahmad Rufai” the right short form for LinkedIn/header contexts?
+2. ~~Is “Ibrahim Ahmad Rufai” the right short form?~~ **Answered:** “Ibrahim Ahmad Rufa'i”.
 3. Preferred pronunciation or short form?
 4. Keep the current hero line: *“Physics taught me to ask why. Building taught me to ask what if.”*
    Or would you rather lead with AI data and languages?
