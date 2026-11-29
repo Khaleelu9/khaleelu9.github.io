@@ -85,8 +85,10 @@ import { site } from '../data/site';
 
         <h2>Contact</h2>
         <p>
-          Questions about these terms can be raised through
-          <a href={site.github} target="_blank" rel="noopener noreferrer"> GitHub</a>.
+          Questions about these terms can be sent to
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          or raised through
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
         </p>
       </div>
     </div>

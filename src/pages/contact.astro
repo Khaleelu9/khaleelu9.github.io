@@ -7,7 +7,7 @@ import { contact, site } from '../data/site';
 
 <BaseLayout
   title="Contact"
-  description="How to reach Khaleelu9 — GitHub, professional enquiries and what kinds of conversations are welcome."
+  description="How to reach Khaleelu9 by email or GitHub — professional enquiries, project feedback and what kinds of conversations are welcome."
 >
   <PageHero
     index="06"
@@ -20,16 +20,15 @@ import { contact, site } from '../data/site';
     <div class="wrap">
       <div class="contact-grid">
         <article class="card contact-card github-card" data-reveal>
-          <span class="icon-tile" aria-hidden="true"><Icon name="github" size={22} /></span>
-          <h2>GitHub is the front door.</h2>
+          <span class="icon-tile" aria-hidden="true"><Icon name="mail" size={22} /></span>
+          <h2>Email is the front door.</h2>
           <p>
-            Code, project issues and the most reliable way to start a conversation. If you are writing
-            about a specific project, an issue on that repository is the best place to begin.
+            For direct enquiries, use the address below. GitHub issues are best for project-specific
+            feedback, bug reports and anything that benefits from a public trail.
           </p>
-          <a class="github-handle" href={site.github} target="_blank" rel="me noopener noreferrer">
-            <Icon name="github" size={20} />
-            @{site.githubHandle}
-            <Icon name="external" size={14} />
+          <a class="github-handle" href={`mailto:${site.email}`}>
+            <Icon name="mail" size={18} />
+            {site.email}
           </a>
           <p style="font-size: 0.84rem;">
             Replies may take a few days during term time. Everything is read.
@@ -50,7 +49,7 @@ import { contact, site } from '../data/site';
       </div>
 
       <div class="contact-note" style="margin-top: 22px;" data-reveal>
-        <strong style="color: var(--ink); font-weight: 600;">A note on email.</strong>
+        <strong style="color: var(--ink); font-weight: 600;">Which route to use.</strong>
         {contact.note}
       </div>
     </div>

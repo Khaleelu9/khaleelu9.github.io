@@ -4,6 +4,9 @@ Everything below is information I did **not** have while building the site. Noth
 invented to fill the gaps — unconfirmed details are either omitted or described conservatively
 (“in development”, “exposure to…”).
 
+**Update — 29 Nov 2026:** the email address is now confirmed and published. See section 7 and the
+Contact / CV pages.
+
 Answer in any format: inline, a voice note transcript, or a list of numbers. You do not need to
 answer everything at once. Section 0 and section 12 are the highest-impact.
 
@@ -16,7 +19,7 @@ answer everything at once. Section 0 and section 12 are the highest-impact.
 | A1 | Display name is **“Khaleelu9”** (your GitHub handle), with a “K” monogram | Header, footer, page titles, CV, structured data |
 | A2 | Site URL is **`https://khaleelu9.github.io`** (placeholder) | `astro.config.mjs`, `src/data/site.ts`, sitemap |
 | A3 | Location is shown only as **“Nigeria”** | Hero, About, Contact, CV |
-| A4 | No email address is published | Contact page explains GitHub is the route |
+| A4 | Email is published as **`iahmadruai635@gmail.com`** | Contact page, CV, footer, privacy/terms, structured data |
 | A5 | No LinkedIn or other social profiles are linked | Contact page, footer |
 | A6 | Education is **“Undergraduate Physics — Nigeria, in progress”**, no institution or dates | About, CV |
 | A7 | SIWES placement has **no dates** and is described as *exposure*, not independent operation | Experience, CV |
@@ -142,16 +145,18 @@ Please answer with what you have **actually done**, not what you have watched a 
 
 ## 7. Contact details
 
-1. Which email address should be published? (A dedicated address is better than a personal one.)
+1. **Answered:** publish `iahmadruai635@gmail.com`. It is now on the Contact page, CV, footer,
+   privacy/terms pages and structured data.
 2. LinkedIn profile URL — or should the site wait until you have one?
 3. Any other profiles to include: X/Twitter, Bluesky, Mastodon, Instagram, ORCID, Google Scholar?
    Only ones you want associated with professional work.
-4. Should GitHub remain the primary contact route?
+4. Email is now the primary route; GitHub remains best for project issues. Confirm if you prefer
+   the reverse.
 5. Expected response time — the site currently says “a few days during term time”. Accurate?
 6. Do **not** send a phone number unless you explicitly want it public. My recommendation is no.
 
-> Note for developer-platform applications (TikTok, Meta, etc.): they usually require a privacy
-> policy URL and a contact email. The privacy policy page is ready; the email is the blocker.
+> Developer-platform applications (TikTok, Meta, etc.) usually require a privacy policy URL and a
+> contact email. Both are now available; no further blocker here.
 
 ---
 
@@ -204,7 +209,7 @@ Please answer with what you have **actually done**, not what you have watched a 
 If you only have a few minutes, send these six things:
 
 1. **Name** as it should appear.
-2. **Email** to publish.
+2. ~~**Email** to publish.~~ **Answered:** `iahmadruai635@gmail.com`
 3. **Institution + degree title + expected graduation year.**
 4. **SIWES dates** and two or three tasks you personally performed with XRF/XRD/drilling.
 5. **LinkedIn URL** (or “not yet”).

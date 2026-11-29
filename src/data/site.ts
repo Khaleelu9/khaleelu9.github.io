@@ -22,8 +22,9 @@ export const site = {
   url: 'https://khaleelu9.github.io',
   github: 'https://github.com/Khaleelu9',
   githubHandle: 'Khaleelu9',
+  /** Confirmed and published on the Contact page, CV and structured data. */
+  email: 'iahmadruai635@gmail.com',
   /** Left empty until confirmed — the UI hides these gracefully. */
-  email: '',
   linkedin: '',
   ogImage: '/og.png',
   themeColor: '#1e90d6',
@@ -468,13 +469,14 @@ export const learningBoard = [
 
 export const contact = {
   intro:
-    'The most reliable way to reach me is GitHub. I read everything that arrives there, even if a reply takes a few days during term time.',
+    'Email or GitHub both work. I read everything that arrives, even if a reply takes a few days during term time.',
   openTo: [
     'Research collaborations and student opportunities',
     'Conversations about AI, physics, security or philosophy',
     'Feedback on a project — especially the parts that do not work',
+    'Developer-platform reviews and formal enquiries',
   ],
-  note: 'A direct email address is not published yet. When one is set up, it will appear here rather than being invented for the sake of a complete-looking page.',
+  note: 'For formal enquiries and developer-platform applications, use the email address above. For bug reports or project feedback, a GitHub issue is easier to track.',
 } as const;
 
 export const cv = {

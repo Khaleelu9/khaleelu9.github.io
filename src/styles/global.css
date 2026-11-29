@@ -2048,6 +2048,8 @@ button {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.8);
   align-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
