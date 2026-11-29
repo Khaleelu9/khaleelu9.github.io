@@ -44,12 +44,12 @@ function New-AppIcon {
   $bg = [System.Drawing.Drawing2D.LinearGradientBrush]::new($rect, $sky, $leaf, [single]40)
   $g.FillRectangle($bg, $rect)
 
-  $font = [System.Drawing.Font]::new('Georgia', [single]($size * 0.54), [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+  $font = [System.Drawing.Font]::new('Georgia', [single]($size * 0.38), [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
   $format = [System.Drawing.StringFormat]::new()
   $format.Alignment = [System.Drawing.StringAlignment]::Center
   $format.LineAlignment = [System.Drawing.StringAlignment]::Center
   $textRect = [System.Drawing.RectangleF]::new(0, [single](-$size * 0.02), $size, $size)
-  $g.DrawString('K', $font, [System.Drawing.Brushes]::White, $textRect, $format)
+  $g.DrawString('IA', $font, [System.Drawing.Brushes]::White, $textRect, $format)
 
   $bmp.Save((Join-Path $public $file), [System.Drawing.Imaging.ImageFormat]::Png)
   $g.Dispose()
@@ -109,9 +109,9 @@ function New-SocialImage {
   $g.FillEllipse($white, $cx - 66, $cy - 66, 132, 132)
   $nucleusPen = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb(30, 10, 33, 53), [single]1.4)
   $g.DrawEllipse($nucleusPen, $cx - 66, $cy - 66, 132, 132)
-  $kFont = [System.Drawing.Font]::new('Georgia', [single]58, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+  $kFont = [System.Drawing.Font]::new('Georgia', [single]42, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
   $navyBrush = [System.Drawing.SolidBrush]::new($navy)
-  $g.DrawString('K', $kFont, $navyBrush, [System.Drawing.RectangleF]::new(($cx - 66), ($cy - 70), 132, 132), $kFormat)
+  $g.DrawString('IA', $kFont, $navyBrush, [System.Drawing.RectangleF]::new(($cx - 66), ($cy - 70), 132, 132), $kFormat)
 
   # Particles
   $skyDot = [System.Drawing.SolidBrush]::new($sky)
@@ -123,16 +123,16 @@ function New-SocialImage {
   $markRect = [System.Drawing.Rectangle]::new(80, 70, 44, 44)
   $markBrush = [System.Drawing.Drawing2D.LinearGradientBrush]::new($markRect, $sky, $leaf, [single]40)
   $g.FillRectangle($markBrush, $markRect)
-  $markFont = [System.Drawing.Font]::new('Georgia', [single]26, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-  $g.DrawString('K', $markFont, [System.Drawing.Brushes]::White, [System.Drawing.RectangleF]::new(80, 72, 44, 44), $kFormat)
+  $markFont = [System.Drawing.Font]::new('Georgia', [single]19, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+  $g.DrawString('IA', $markFont, [System.Drawing.Brushes]::White, [System.Drawing.RectangleF]::new(80, 72, 44, 44), $kFormat)
 
-  $mono = [System.Drawing.Font]::new('Consolas', [single]19, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-  $g.DrawString('khaleelu9', $mono, $navyBrush, 138, 80)
+  $mono = [System.Drawing.Font]::new('Consolas', [single]17, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+  $g.DrawString('Ibrahim Rufai Ahmad', $mono, $navyBrush, 138, 80)
 
   # Eyebrow
   $eyebrowFont = [System.Drawing.Font]::new('Consolas', [single]15, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
   $eyebrowBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#125f93'))
-  $g.DrawString("PHYSICS  $dot  SOFTWARE  $dot  ARTIFICIAL INTELLIGENCE", $eyebrowFont, $eyebrowBrush, 82, 176)
+  $g.DrawString("AI DATA  $dot  LANGUAGES  $dot  PHYSICS", $eyebrowFont, $eyebrowBrush, 82, 176)
   $lineRect = [System.Drawing.Rectangle]::new(80, 205, 320, 2)
   $linePen = New-GradientPen -rect $lineRect -width 2.4
   $g.DrawLine($linePen, 80, 206, 300, 206)
@@ -140,14 +140,14 @@ function New-SocialImage {
   # Headline
   $headFont = [System.Drawing.Font]::new('Georgia', [single]64, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
   $headBrush = [System.Drawing.SolidBrush]::new($navy)
-  $g.DrawString('Physics, software', $headFont, $headBrush, 76, 240)
-  $g.DrawString('and the space', $headFont, $headBrush, 76, 314)
-  $g.DrawString('between them.', $headFont, $headBrush, 76, 388)
+  $g.DrawString('AI data, languages', $headFont, $headBrush, 76, 240)
+  $g.DrawString('and careful physics.', $headFont, $headBrush, 76, 314)
+  $g.DrawString('Built on evidence.', $headFont, $headBrush, 76, 388)
 
   # Sub line
   $subFont = [System.Drawing.Font]::new('Segoe UI', [single]21, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
   $subBrush = [System.Drawing.SolidBrush]::new($muted)
-  $g.DrawString('Learning, building and measuring carefully.', $subFont, $subBrush, 80, 492)
+  $g.DrawString('Native Hausa · Professional English · Arabic', $subFont, $subBrush, 80, 492)
 
   # Footer
   $footPen = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb(30, 10, 33, 53), [single]1)

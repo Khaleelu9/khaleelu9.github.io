@@ -2,30 +2,41 @@
  * Single source of truth for the site's identity, navigation and content.
  * Update text here rather than in the page templates.
  *
- * Anything marked `TODO(profile)` is intentionally unconfirmed and is tracked
- * in PROFILE_QUESTIONS.md at the project root.
+ * CV-sourced facts were imported from Ibrahim-Rufai-Ahmad-CV.pdf (12 Nov 2026).
+ * Anything still unconfirmed is tracked in PROFILE_QUESTIONS.md at the project root.
  */
 
 export const site = {
-  /** Shown in the header wordmark, footer, page titles and structured data. */
-  name: 'Khaleelu9',
-  /** Used for the logo tile and the favicon. */
-  monogram: 'K',
+  /** Full name as it appears on the CV. */
+  name: 'Ibrahim Rufai Ahmad',
+  /** Used for the logo tile, favicon and orbit mark. */
+  monogram: 'IA',
   /** Short line used under the wordmark in the footer. */
-  tagline: 'Physics, software and the space between them.',
+  tagline: 'Physics, AI data quality and careful measurement.',
   /** Used in meta descriptions and structured data. */
-  role: 'Physics student, software builder and AI researcher in progress',
+  role: 'AI training data contributor, Hausa language specialist and physics student',
+  /** Headline from the CV. */
+  headlineRole:
+    'AI Training Data Contributor · Hausa Language Specialist · Data Annotation & Quality Assurance',
   description:
-    'Personal website of Khaleelu9 — a physics student in Nigeria exploring software engineering, artificial intelligence and computer systems, and building Jabir Social Research.',
-  location: 'Nigeria',
+    'Personal website of Ibrahim Rufai Ahmad — AI training data contributor, native Hausa speaker and B.Sc. Physics student in Kaduna State, Nigeria.',
+  location: 'Kaduna State, Nigeria',
   /** Change this once a custom domain is connected. */
   url: 'https://khaleelu9.github.io',
   github: 'https://github.com/Khaleelu9',
   githubHandle: 'Khaleelu9',
-  /** Confirmed and published on the Contact page, CV and structured data. */
+  /** Confirmed in the user's message; see PROFILE_QUESTIONS.md for the CV spelling mismatch. */
   email: 'iahmadruai635@gmail.com',
-  /** Left empty until confirmed — the UI hides these gracefully. */
-  linkedin: '',
+  /** Printed on the CV. Kept separate until the spelling difference is confirmed. */
+  cvEmail: 'iahmadrufai635@gmail.com',
+  /** Published because it is listed on the CV. */
+  phone: '0913 085 2020',
+  phoneHref: 'tel:+2349130852020',
+  linkedin: 'https://www.linkedin.com/in/ibrahim-ahmad-rufai-749138383/',
+  /** From the CV's Additional Information section. */
+  availability: '10+ hours per week; flexible across time zones',
+  timeZone: 'WAT (UTC+1)',
+  workAuthorisation: 'Legally authorised to work as a contractor in Nigeria',
   ogImage: '/og.png',
   themeColor: '#1e90d6',
   startYear: 2026,
@@ -54,52 +65,89 @@ export const legalNav = [
 ] as const;
 
 /* ------------------------------------------------------------------ */
+/* CV facts                                                            */
+/* ------------------------------------------------------------------ */
+
+export const education = {
+  degree: 'B.Sc. Physics',
+  institution: 'Ahmadu Bello University, Zaria, Kaduna State',
+  status: 'In progress · 300 level · Expected graduation 2028',
+  detail:
+    'Coursework develops quantitative problem solving, data interpretation and analytical reasoning applied to ambiguous or incomplete information.',
+} as const;
+
+export const coreCompetencies = {
+  dataAi: [
+    'Data annotation and labelling (text and audio)',
+    'AI response evaluation and pairwise comparison',
+    'Audio recording and voice data collection',
+    'Quality assurance and error identification',
+    'Guideline and rubric adherence',
+    'Dataset consistency checks',
+  ],
+  languages: [
+    'Hausa (native)',
+    'English (professional)',
+    'Arabic (conversational)',
+    'Hausa–English transcription, translation and proofreading',
+  ],
+  professional: [
+    'Critical thinking and problem solving',
+    'Analytical reasoning',
+    'Attention to detail',
+    'Independent remote work',
+    'Time management and deadline delivery',
+    'Clear written communication',
+  ],
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Home                                                                */
 /* ------------------------------------------------------------------ */
 
 export const facts = [
-  { label: 'Based in', value: 'Nigeria' },
-  { label: 'Studying', value: 'Physics' },
-  { label: 'Focus', value: 'AI & software' },
-  { label: 'Currently', value: 'Building Jabir' },
+  { label: 'Based in', value: 'Kaduna State' },
+  { label: 'Working', value: 'AI training data' },
+  { label: 'Studying', value: 'B.Sc. Physics' },
+  { label: 'Building', value: 'Jabir Social Research' },
 ] as const;
 
 export const disciplines = [
   {
-    icon: 'code',
-    title: 'Software & AI',
-    body: 'I write Python and JavaScript, work with Git and the command line, and I am learning how AI agents are designed, constrained and shipped. I care about software that does one thing well.',
+    icon: 'spark',
+    title: 'AI data & evaluation',
+    body: 'I annotate text and audio, compare AI responses against written rubrics, collect speech data and check completed batches before delivery. Most of this work happens remotely, against clear targets.',
+    href: '/experience',
+    linkLabel: 'See the contract work',
+  },
+  {
+    icon: 'globe',
+    title: 'Languages & quality',
+    body: 'Hausa is my native language; English is professional working proficiency and Arabic is conversational. I apply specifications consistently and catch errors before they reach a dataset.',
     href: '/skills',
-    linkLabel: 'See my toolkit',
+    linkLabel: 'See languages & skills',
   },
   {
     icon: 'atom',
-    title: 'Physics & the physical world',
-    body: 'My degree trains me to model systems, handle uncertainty and trust measurement. Laboratory exposure at the Nigerian Geological Agency added a practical feel for instruments, samples and fieldwork.',
-    href: '/experience',
-    linkLabel: 'Read about the placement',
-  },
-  {
-    icon: 'teach',
-    title: 'Teaching & explaining',
-    body: 'I have taught mathematics to primary and junior-secondary learners. Explaining an idea clearly is the fastest way to find out whether I actually understand it.',
+    title: 'Physics & reasoning',
+    body: 'I am a 300-level B.Sc. Physics student at Ahmadu Bello University, Zaria, expected to graduate in 2028. The degree trains quantitative problem solving and careful interpretation of incomplete data.',
     href: '/about',
-    linkLabel: 'How I work',
+    linkLabel: 'Read about my education',
   },
 ] as const;
 
 export const currently = [
   {
-    label: 'Building',
-    body: 'Jabir Social Research — its local application, website and integration work.',
+    label: 'Working',
+    body: 'AI training data contributor at Hypa Intelligence — remote contract, May 2026 to present.',
   },
   {
-    label: 'Learning',
-    body: 'AI agent design, modern web development and security fundamentals.',
+    label: 'Studying',
+    body: 'B.Sc. Physics at Ahmadu Bello University, Zaria; building Jabir Social Research alongside it.',
   },
   {
     label: 'Open to',
-    body: 'Conversations about physics, software, research and things worth building.',
+    body: 'Remote annotation, evaluation and quality-assurance work, plus research collaborations.',
   },
 ] as const;
 
@@ -108,24 +156,24 @@ export const currently = [
 /* ------------------------------------------------------------------ */
 
 export const aboutParagraphs = [
-  "I am a physics student in Nigeria with a habit of taking things apart to see how they work — sometimes literally, more often on a screen. Physics gives me the questions. Software gives me a way to test the answers.",
-  'My technical work started with the fundamentals: Python, JavaScript and Node.js, Git, the command line, and the patience to read documentation until something makes sense. From there I moved into building — small tools first, then a full project with a local application, a website and a developer-platform integration plan.',
-  'During an industrial training placement (SIWES) at the Nigerian Geological Agency in Kaduna, I worked in the Engineering Geology department and was exposed to laboratory analysis with XRF and XRD instruments, drilling-related activities and the documentation discipline that surrounds real geological work. It showed me what careful measurement looks like outside a classroom.',
-  'Away from coursework I tutor primary and junior-secondary learners in mathematics, read about geopolitics and philosophy, and go hiking when I can. I would rather understand a small number of things deeply than collect certificates.',
+  'I am Ibrahim Rufai Ahmad, a physics student at Ahmadu Bello University, Zaria, and an AI training data contributor working remotely from Kaduna State, Nigeria. I like work where the standard is written down, the reasoning is checkable, and the result has to hold up outside the classroom.',
+  'Since May 2026 I have worked with Hypa Intelligence on multilingual annotation, AI response evaluation, audio data collection and quality assurance. As a native Hausa speaker with professional English and conversational Arabic, I can work across languages while applying project rubrics consistently across large batches.',
+  'My B.Sc. Physics course at Ahmadu Bello University, Zaria, Kaduna State is currently at 300 level, with expected graduation in 2028. It develops quantitative problem solving, data interpretation and analytical reasoning — especially useful when information is ambiguous or incomplete. Earlier, during an industrial training placement (SIWES) at the Nigerian Geological Agency in Kaduna, I was exposed to XRF/XRD workflows, drilling activities and the discipline of technical records.',
+  'Alongside contracted work I build Jabir Social Research, a privacy-conscious AI assistant under development, and tutor primary and junior-secondary learners in mathematics. I read about geopolitics and philosophy, and go hiking when I can. I would rather understand a small number of things deeply than collect certificates.',
 ] as const;
 
 export const principles = [
   {
-    title: 'Learn by building',
-    body: 'A tutorial is a starting point. I understand a tool once I have used it to finish something real.',
+    title: 'Apply the written standard',
+    body: 'A rubric is only useful if it is applied the same way on the first item and the thousandth. I check against the specification, not memory.',
   },
   {
     title: 'Verify before claiming',
     body: 'I test what I build and I would rather say “I am learning this” than overstate what I can do.',
   },
   {
-    title: 'Privacy by default',
-    body: 'Data collection should be a decision, not a default. I design with the smallest footprint that works.',
+    title: 'Catch errors before delivery',
+    body: 'Quality assurance is part of the work, not an afterthought. A batch is finished when it has been checked.',
   },
   {
     title: 'Explain it simply',
@@ -150,6 +198,32 @@ export type Experience = {
 };
 
 export const experience: Experience[] = [
+  {
+    role: 'AI Training Data Contributor',
+    org: 'Hypa Intelligence',
+    location: 'Remote',
+    type: 'Contract · Data & AI',
+    status: 'May 2026 – Present',
+    summary:
+      'Seven months of remote contract work across multilingual annotation, AI response evaluation, audio data collection and quality assurance, delivered against written rubrics and volume targets.',
+    points: [
+      'Evaluated and compared AI-generated responses against detailed project rubrics, identifying factual errors, inconsistencies and failures to follow instructions.',
+      'Annotated and labelled text and audio data for multilingual AI training projects, maintaining labelling consistency across high-volume batches.',
+      'Recorded and submitted English and Arabic audio data for speech-model training, following strict recording and quality specifications.',
+      'Performed quality assurance on completed work before submission, detecting and correcting errors before delivery.',
+      'Passed a formal Hausa-language proficiency assessment as part of project qualification.',
+      'Consistently met task targets and deadlines while working independently and fully remotely.',
+    ],
+    tags: [
+      'Data annotation',
+      'AI response evaluation',
+      'Audio collection',
+      'Quality assurance',
+      'Hausa · English · Arabic',
+    ],
+    takeaway:
+      'Accuracy at scale comes from applying the same written standard every time, then checking again before delivery.',
+  },
   {
     role: 'Industrial Training (SIWES)',
     org: 'Nigerian Geological Agency',
@@ -191,7 +265,7 @@ export const experience: Experience[] = [
     type: 'Software & AI',
     status: 'Ongoing',
     summary:
-      'Building outside the classroom: a privacy-conscious AI research assistant, this website, and a steady stream of smaller experiments.',
+      'Building outside contracted work: a privacy-conscious AI research assistant, this website, and a steady stream of smaller experiments.',
     points: [
       'Designing and building the local application and public website for Jabir Social Research.',
       'Working with Git and GitHub for version control, issues and project history.',
@@ -207,11 +281,19 @@ export const experience: Experience[] = [
 /* Skills                                                              */
 /* ------------------------------------------------------------------ */
 
-export type Level = 'building' | 'working' | 'learning' | 'exposure';
+export type Level =
+  | 'native'
+  | 'building'
+  | 'working'
+  | 'conversational'
+  | 'learning'
+  | 'exposure';
 
 export const levelLabels: Record<Level, string> = {
+  native: 'Native speaker',
   building: 'Building with',
   working: 'Working knowledge',
+  conversational: 'Conversational',
   learning: 'Learning now',
   exposure: 'Professional exposure',
 };
@@ -222,7 +304,64 @@ export const skillGroups: {
   items: { name: string; level: Level; detail: string }[];
 }[] = [
   {
-    title: 'Languages & runtime',
+    title: 'AI data & evaluation',
+    note: 'The work I do currently, against written rubrics and volume targets.',
+    items: [
+      {
+        name: 'Data annotation & labelling',
+        level: 'building',
+        detail: 'Text and audio labelling for multilingual AI training projects, kept consistent across large batches.',
+      },
+      {
+        name: 'AI response evaluation',
+        level: 'building',
+        detail: 'Pairwise comparison of AI answers against rubrics; factual errors, inconsistencies and instruction failures.',
+      },
+      {
+        name: 'Audio data collection',
+        level: 'building',
+        detail: 'Recorded English and Arabic speech data to strict recording and quality specifications.',
+      },
+      {
+        name: 'Quality assurance',
+        level: 'working',
+        detail: 'Checked completed work before submission and corrected errors before delivery.',
+      },
+      {
+        name: 'Guideline & rubric adherence',
+        level: 'working',
+        detail: 'Applied written specifications consistently across batches and flagged ambiguous cases.',
+      },
+    ],
+  },
+  {
+    title: 'Languages & translation',
+    note: 'Confirmed levels from the CV, including the formal Hausa assessment.',
+    items: [
+      {
+        name: 'Hausa',
+        level: 'native',
+        detail: 'Native speaker (C2); passed a formal Hausa-language proficiency assessment.',
+      },
+      {
+        name: 'English',
+        level: 'working',
+        detail: 'Professional working proficiency (B2); reads, writes and communicates clearly in a work context.',
+      },
+      {
+        name: 'Arabic',
+        level: 'conversational',
+        detail: 'Understands and speaks conversationally; recorded Arabic audio for speech-model training.',
+      },
+      {
+        name: 'Hausa–English transcription',
+        level: 'working',
+        detail: 'Transcription, translation and proofreading across the two languages.',
+      },
+    ],
+  },
+  {
+    title: 'Programming & runtime',
     note: 'The tools I reach for when I need to make something work.',
     items: [
       {
@@ -267,9 +406,9 @@ export const skillGroups: {
         detail: 'PowerShell on Windows for running, debugging and automating tasks.',
       },
       {
-        name: 'Technical documentation',
+        name: 'Remote delivery',
         level: 'working',
-        detail: 'Reading specifications closely and writing clear project notes.',
+        detail: 'Independent work to targets and deadlines across time zones.',
       },
     ],
   },
@@ -334,12 +473,14 @@ export const skillGroups: {
 ];
 
 export const strengths = [
-  'Structured problem solving',
-  'Research and close reading',
-  'Explaining technical ideas',
-  'Documentation discipline',
-  'Laboratory care',
-  'Independent learning',
+  'Rubric & guideline adherence',
+  'Data quality checks',
+  'Bilingual annotation',
+  'Analytical reasoning',
+  'Attention to detail',
+  'Independent remote delivery',
+  'Clear written communication',
+  'Deadline discipline',
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -369,7 +510,7 @@ export const projects: Project[] = [
     summary:
       'A privacy-conscious, user-controlled assistant for research and social-media workflows. It reads by default, asks before it acts, and keeps the human in charge of anything consequential.',
     description:
-      'Jabir is a personal project exploring what a trustworthy AI assistant looks like when it touches real platforms. The design treats research as read-only by default and makes every external action an explicit, visible decision. It is under active development — not a finished commercial product.',
+      'Jabir is a personal project exploring what a trustworthy AI assistant looks like when it touches real platforms. The design treats research as read-only by default and makes every external action an explicit, visible decision. Experience evaluating AI responses and applying rubrics feeds directly into how I think about its safeguards. It is under active development — not a finished commercial product.',
     principles: [
       {
         title: 'Read-only by default',
@@ -409,7 +550,7 @@ export const interests = [
   {
     icon: 'spark',
     title: 'Artificial intelligence & agents',
-    body: 'How systems reason, use tools and stay under human control. This is where most of my reading goes.',
+    body: 'How systems reason, use tools and stay under human control. Evaluating their answers is part of the day job.',
   },
   {
     icon: 'code',
@@ -428,8 +569,8 @@ export const interests = [
   },
   {
     icon: 'globe',
-    title: 'Geopolitics & current affairs',
-    body: 'How technology, resources and power shape the world, especially across Africa and the developing world.',
+    title: 'Languages & current affairs',
+    body: 'Hausa, English and Arabic in use — plus how technology, resources and power shape the world.',
   },
   {
     icon: 'book',
@@ -451,7 +592,7 @@ export const interests = [
 export const learningBoard = [
   {
     title: 'Studying now',
-    items: ['Physics coursework', 'AI agent design and tool use', 'Web fundamentals'],
+    items: ['B.Sc. Physics — 300 level', 'AI agent design and tool use', 'Web fundamentals'],
   },
   {
     title: 'Building now',
@@ -459,7 +600,7 @@ export const learningBoard = [
   },
   {
     title: 'Exploring next',
-    items: ['Cybersecurity lab practice', 'Systems-level programming', 'Data analysis with Python'],
+    items: ['Data analysis with Python', 'Systems-level programming', 'Cybersecurity lab practice'],
   },
 ] as const;
 
@@ -469,18 +610,20 @@ export const learningBoard = [
 
 export const contact = {
   intro:
-    'Email or GitHub both work. I read everything that arrives, even if a reply takes a few days during term time.',
+    'Email is the quickest route; GitHub works too. I am based in Kaduna State and available for remote work across time zones.',
   openTo: [
+    'Remote AI data annotation, evaluation and QA contracts',
+    'Hausa–English language, transcription and proofreading work',
     'Research collaborations and student opportunities',
     'Conversations about AI, physics, security or philosophy',
     'Feedback on a project — especially the parts that do not work',
     'Developer-platform reviews and formal enquiries',
   ],
-  note: 'For formal enquiries and developer-platform applications, use the email address above. For bug reports or project feedback, a GitHub issue is easier to track.',
+  note: `Phone is listed because it appears on the CV; email is preferred for written enquiries. Availability: ${site.availability}. Based in ${site.location} (${site.timeZone}), fully remote. ${site.workAuthorisation}.`,
 } as const;
 
 export const cv = {
   profile:
-    'Physics student in Nigeria with hands-on exposure to geological laboratory work and a growing practice in software development. Comfortable with Python, JavaScript/Node.js, Git and the command line, and currently building a privacy-conscious AI research assistant. Interested in the intersection of physical reasoning, computation and artificial intelligence.',
+    'AI training data contributor with seven months of remote contract experience across multilingual annotation, AI response evaluation, audio data collection and quality assurance. Native Hausa speaker with professional English and a B.Sc. Physics background that supports structured, evidence-based reasoning and precise application of detailed specifications. Works independently to high-volume targets, applies written rubrics consistently across large batches, and identifies errors before delivery rather than after.',
   updated: 'November 2026',
 } as const;

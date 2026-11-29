@@ -4,12 +4,12 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { aboutParagraphs, principles, site } from '../data/site';
+import { aboutParagraphs, education, principles, site } from '../data/site';
 ---
 
 <BaseLayout
   title="About"
-  description="About Khaleelu9 — a physics student in Nigeria working across software, artificial intelligence and scientific measurement."
+  description="About Ibrahim Rufai Ahmad — AI training data contributor, Hausa language specialist and B.Sc. Physics student at Ahmadu Bello University, Zaria."
 >
   <PageHero
     index="01"
@@ -32,28 +32,36 @@ import { aboutParagraphs, principles, site } from '../data/site';
         <dl class="side-list">
           <div>
             <dt>Based in</dt>
-            <dd>Nigeria</dd>
+            <dd>{site.location}</dd>
+          </div>
+          <div>
+            <dt>Working</dt>
+            <dd>AI training data &amp; QA</dd>
           </div>
           <div>
             <dt>Studying</dt>
-            <dd>Physics</dd>
+            <dd>{education.degree} — 300 level</dd>
           </div>
           <div>
-            <dt>Focus</dt>
-            <dd>Software, AI and computer systems</dd>
+            <dt>Languages</dt>
+            <dd>Hausa · English · Arabic</dd>
           </div>
           <div>
             <dt>Building</dt>
             <dd>Jabir Social Research</dd>
           </div>
           <div>
-            <dt>Learning</dt>
-            <dd>Web development, AI agents, security</dd>
+            <dt>Availability</dt>
+            <dd>{site.availability}</dd>
           </div>
         </dl>
         <div class="divider"></div>
         <a class="text-link" href={site.github} target="_blank" rel="me noopener noreferrer">
           GitHub — @{site.githubHandle}
+          <Icon name="external" size={14} />
+        </a>
+        <a class="text-link" href={site.linkedin} target="_blank" rel="me noopener noreferrer">
+          LinkedIn — Ibrahim Ahmad Rufai
           <Icon name="external" size={14} />
         </a>
       </aside>
@@ -71,19 +79,20 @@ import { aboutParagraphs, principles, site } from '../data/site';
       />
 
       <div class="edu-card" data-reveal>
-        <p class="edu-meta">Undergraduate · Nigeria</p>
-        <h3>Physics</h3>
+        <p class="edu-meta">{education.status}</p>
+        <h3>{education.degree} — {education.institution}</h3>
+        <p>{education.detail}</p>
         <p>
-          Physics is where I learned to work with models, units, uncertainty and evidence. It rewards
-          the habit of asking what is actually true rather than what sounds convincing. I am especially
-          interested in the point where physical reasoning meets computation — instrumentation, data
-          and simulation.
+          Physics rewards the habit of asking what is actually true rather than what sounds convincing.
+          I am especially interested in the point where physical reasoning meets computation —
+          instrumentation, data and simulation.
         </p>
       </div>
 
       <p class="note" style="margin-top: 20px;">
-        Alongside coursework, most of my technical education is self-directed: documentation, small
-        projects, and the slower work of fixing what breaks.
+        Alongside coursework, the practical side comes from contracted data work, the SIWES placement,
+        and self-directed projects: documentation, small tools, and the slower work of fixing what
+        breaks.
       </p>
     </div>
   </section>

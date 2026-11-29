@@ -1,8 +1,11 @@
-# Khaleelu9 — personal website
+# Ibrahim Rufai Ahmad — personal website
 
-A fast, static personal website for a physics student working across software, artificial
-intelligence and scientific measurement. Built with [Astro](https://astro.build), no client-side
-framework, no trackers and no third-party requests at runtime.
+A fast, static personal website for an AI training data contributor, Hausa language specialist and
+B.Sc. Physics student. Built with [Astro](https://astro.build), no client-side framework, no
+trackers and no third-party requests at runtime.
+
+Most content is imported from `Ibrahim-Rufai-Ahmad-CV.pdf`; `src/data/site.ts` is the single source
+of truth.
 
 **Live pages:** Home · About · Experience · Skills · Projects · Interests · Contact · CV · Privacy ·
 Terms · 404
@@ -44,7 +47,8 @@ can update content without touching markup.
 
 | What you want to change | Edit in `src/data/site.ts` |
 | --- | --- |
-| Name, tagline, GitHub handle, site URL | `site` |
+| Name, tagline, email, phone, LinkedIn, GitHub, site URL | `site` |
+| CV education and core competencies | `education`, `coreCompetencies` |
 | Navigation and footer links | `nav`, `footerNav`, `legalNav` |
 | Home hero facts and “what I do” cards | `facts`, `disciplines`, `currently` |
 | About paragraphs and working principles | `aboutParagraphs`, `principles` |
@@ -53,7 +57,7 @@ can update content without touching markup.
 | Projects | `projects`, `futureProjects` |
 | Interests and learning board | `interests`, `learningBoard` |
 | Contact copy | `contact` |
-| CV profile summary | `cv` |
+| CV profile summary and update date | `cv` |
 
 Page titles and descriptions are set per page in the `<BaseLayout …>` call at the top of each
 `src/pages/*.astro` file.
@@ -151,8 +155,10 @@ personal-website/
 
 ## CV / PDF
 
-Open `/cv` and use **Print / save as PDF**. The print stylesheet removes the site chrome and outputs
-a clean A4 page. No PDF file is committed, so it can never go stale.
+Open `/cv` and use **Print / save as PDF**. The page contains the full CV: contact details,
+professional summary, core competencies, Hypa Intelligence contract, education, languages,
+additional information, technical skills, selected project and interests. The print stylesheet
+removes the site chrome. No PDF file is committed, so it can never go stale.
 
 ---
 
@@ -216,5 +222,5 @@ No testimonials, metrics, awards or client claims are invented. Anything unconfi
 omitted or described as “in development”. See **`PROFILE_QUESTIONS.md`** for the outstanding
 information and the exact place to add it.
 
-Site content © Khaleelu9. Fonts are licensed under the SIL Open Font License; licence files are in
-`public/fonts/`.
+Site content © Ibrahim Rufai Ahmad. Fonts are licensed under the SIL Open Font License; licence
+files are in `public/fonts/`.

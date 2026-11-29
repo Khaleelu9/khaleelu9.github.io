@@ -2,26 +2,34 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import { cv, experience, projects, site, strengths } from '../data/site';
+import {
+  coreCompetencies,
+  cv,
+  education,
+  experience,
+  projects,
+  site,
+  strengths,
+} from '../data/site';
 
 const project = projects[0];
 ---
 
 <BaseLayout
   title="Curriculum vitae (CV)"
-  description="A printable one-page CV for Khaleelu9 — physics student, software builder and AI researcher in progress."
+  description="Printable CV for Ibrahim Rufai Ahmad — AI training data contributor, Hausa language specialist and B.Sc. Physics student."
 >
   <PageHero
     index="07"
     label="Curriculum vitae"
-    title="One page, <em>no padding</em>."
-    lead="The same confirmed facts as the rest of the site, arranged for a quick read. Use the print button to save a clean PDF."
+    title="Every confirmed detail, <em>ready to print</em>."
+    lead="The full CV content, arranged for a quick read. Use the print button to save a clean PDF."
   />
 
   <section class="section section--tight cv-shell">
     <div class="wrap">
       <div class="cv-toolbar no-print">
-        <p>Printing gives a clean A4 document. Choose “Save as PDF” in the print dialog.</p>
+        <p>Printing gives a clean document. Choose “Save as PDF” in the print dialog.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button class="btn btn--primary btn--small" type="button" data-print>
             <Icon name="print" size={15} />
@@ -34,49 +42,58 @@ const project = projects[0];
       <article class="cv-paper" aria-label="Curriculum vitae">
         <header class="cv-head">
           <h2 class="cv-name">{site.name}</h2>
-          <p class="cv-role">Physics student · Software &amp; artificial intelligence</p>
+          <p class="cv-role">{site.headlineRole}</p>
           <div class="cv-contact">
-            <span>Nigeria</span>
+            <span>{site.location}</span>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.github} target="_blank" rel="me noopener noreferrer">github.com/{site.githubHandle}</a>
-            <span>Personal site: this website</span>
+            <a href={`mailto:${site.cvEmail}`}>{site.cvEmail} (on CV)</a>
+            <a href={site.phoneHref}>{site.phone}</a>
+            <a href={site.linkedin} target="_blank" rel="me noopener noreferrer">
+              linkedin.com/in/ibrahim-ahmad-rufai-749138383
+            </a>
+            <a href={site.github} target="_blank" rel="me noopener noreferrer">
+              github.com/{site.githubHandle}
+            </a>
           </div>
         </header>
 
         <section class="cv-section">
-          <h2>Profile</h2>
+          <h2>Professional summary</h2>
           <p>{cv.profile}</p>
         </section>
 
         <section class="cv-section">
-          <h2>Education</h2>
-          <div class="cv-entry">
-            <div class="cv-entry-head">
-              <h3>Undergraduate study in Physics</h3>
-              <span>In progress</span>
+          <h2>Core competencies</h2>
+          <dl>
+            <div class="cv-skill-row">
+              <dt>Data &amp; AI</dt>
+              <dd>{coreCompetencies.dataAi.join(' · ')}</dd>
             </div>
-            <p class="cv-entry-sub">Nigeria</p>
-            <ul class="cv-list">
-              <li>Coursework grounding in mechanics, fields, measurement and experimental method.</li>
-              <li>Growing interest in instrumentation, computation and simulation.</li>
-            </ul>
-          </div>
+            <div class="cv-skill-row">
+              <dt>Languages</dt>
+              <dd>{coreCompetencies.languages.join(' · ')}</dd>
+            </div>
+            <div class="cv-skill-row">
+              <dt>Professional</dt>
+              <dd>{coreCompetencies.professional.join(' · ')}</dd>
+            </div>
+          </dl>
         </section>
 
         <section class="cv-section">
-          <h2>Experience</h2>
+          <h2>Professional experience</h2>
           {
-            experience.map((item) => (
+            experience.map((item, i) => (
               <div class="cv-entry" style="margin-bottom: 14px;">
                 <div class="cv-entry-head">
-                  <h3>{item.role}</h3>
+                  <h3>{item.role}{i === 0 ? ` — ${item.org}` : ''}</h3>
                   <span>{item.status}</span>
                 </div>
                 <p class="cv-entry-sub">
-                  {item.org}{item.location ? ` · ${item.location}` : ''} — {item.type}
+                  {i === 0 ? `${item.type} · ${item.location}` : `${item.org}${item.location ? ` · ${item.location}` : ''} — ${item.type}`}
                 </p>
                 <ul class="cv-list">
-                  {item.points.slice(0, 3).map((point) => <li>{point}</li>)}
+                  {(i === 0 ? item.points : item.points.slice(0, 3)).map((point) => <li>{point}</li>)}
                 </ul>
               </div>
             ))
@@ -84,15 +101,33 @@ const project = projects[0];
         </section>
 
         <section class="cv-section">
+          <h2>Education</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>{education.degree} — {education.institution}</h3>
+              <span>{education.status}</span>
+            </div>
+            <ul class="cv-list">
+              <li>{education.detail}</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2>Languages</h2>
+          <ul class="cv-list">
+            <li><strong>Hausa — Native (C2).</strong> Passed a formal Hausa-language proficiency assessment.</li>
+            <li><strong>English — Professional working proficiency (B2).</strong> Reads, writes and communicates clearly in a work context.</li>
+            <li><strong>Arabic — Conversational.</strong> Understands and speaks, and has recorded Arabic audio data for speech-model training.</li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
           <h2>Technical skills</h2>
           <dl>
             <div class="cv-skill-row">
-              <dt>Languages</dt>
-              <dd>Python, JavaScript, Node.js — regular use. HTML &amp; CSS — actively learning.</dd>
-            </div>
-            <div class="cv-skill-row">
-              <dt>Tools</dt>
-              <dd>Git &amp; GitHub, VS Code, PowerShell and command-line workflows.</dd>
+              <dt>Languages &amp; tooling</dt>
+              <dd>Python, JavaScript, Node.js, Git &amp; GitHub, VS Code, PowerShell and command-line workflows.</dd>
             </div>
             <div class="cv-skill-row">
               <dt>AI &amp; integration</dt>
@@ -110,6 +145,24 @@ const project = projects[0];
         </section>
 
         <section class="cv-section">
+          <h2>Additional information</h2>
+          <dl>
+            <div class="cv-skill-row">
+              <dt>Availability</dt>
+              <dd>{site.availability}</dd>
+            </div>
+            <div class="cv-skill-row">
+              <dt>Location</dt>
+              <dd>{site.location} ({site.timeZone}); fully remote setup.</dd>
+            </div>
+            <div class="cv-skill-row">
+              <dt>Work authorisation</dt>
+              <dd>{site.workAuthorisation}.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="cv-section">
           <h2>Selected project</h2>
           <div class="cv-entry">
             <div class="cv-entry-head">
@@ -120,7 +173,7 @@ const project = projects[0];
             <ul class="cv-list">
               <li>{project.summary}</li>
               <li>Building the local application, public website and developer-platform integration plan.</li>
-              <li>Repository: github.com/Khaleelu9/jabir-social</li>
+              <li>Repository: github.com/{site.githubHandle}/jabir-social</li>
             </ul>
           </div>
         </section>
@@ -134,7 +187,7 @@ const project = projects[0];
         </section>
 
         <p class="cv-note">
-          Last updated {cv.updated}. Prepared from confirmed information only. References and formal
+          Last updated {cv.updated}. Prepared from confirmed information only; references and formal
           documentation are available on request.
         </p>
       </article>

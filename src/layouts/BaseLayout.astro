@@ -14,7 +14,7 @@ interface Props {
 
 const { title, description = site.description, noindex = false, bodyClass = '' } = Astro.props;
 
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Physics, software and AI`;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — AI data, physics and careful measurement`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImage = new URL(site.ogImage, Astro.site ?? site.url).href;
 
@@ -28,12 +28,20 @@ const structuredData = {
       url: site.url,
       description: site.role,
       email: site.email,
-      jobTitle: 'Physics student',
-      sameAs: [site.github],
+      telephone: site.phone,
+      jobTitle: site.headlineRole,
+      worksFor: { '@type': 'Organization', name: 'Hypa Intelligence' },
+      address: site.location,
+      sameAs: [site.github, site.linkedin],
       knowsAbout: [
+        'AI training data annotation',
+        'AI response evaluation',
+        'Quality assurance',
+        'Hausa language',
+        'English language',
+        'Arabic language',
         'Physics',
         'Software development',
-        'Artificial intelligence',
         'Cybersecurity',
         'Geological laboratory methods',
       ],
@@ -74,7 +82,7 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`${site.name} — physics, software and artificial intelligence`} />
+    <meta property="og:image:alt" content={`${site.name} — AI training data, languages and physics`} />
     <meta property="og:locale" content="en" />
 
     <meta name="twitter:card" content="summary_large_image" />

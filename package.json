@@ -1,9 +1,9 @@
 {
-  "name": "khaleelu9-personal-site",
+  "name": "ibrahim-rufai-ahmad-personal-site",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Personal website — physics, software and AI. Static site built with Astro.",
+  "description": "Personal website — AI training data, languages and physics. Static site built with Astro.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
