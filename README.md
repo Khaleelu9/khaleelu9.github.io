@@ -7,7 +7,10 @@ trackers and no third-party requests at runtime.
 Most content is imported from `Ibrahim-Rufai-Ahmad-CV.pdf`; `src/data/site.ts` is the single source
 of truth.
 
-**Live pages:** Home · About · Experience · Skills · Projects · Interests · Contact · CV · Privacy ·
+**Live at:** https://khaleelu9.github.io — published with GitHub Pages on 30 Nov 2026. Pushing to
+`main` rebuilds and redeploys automatically.
+
+**Pages:** Home · About · Experience · Skills · Projects · Interests · Contact · CV · Privacy ·
 Terms · 404
 
 ---

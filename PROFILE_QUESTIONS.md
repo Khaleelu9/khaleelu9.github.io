@@ -17,7 +17,7 @@ below are grouped by impact.
 | # | Detail now used on the site | Source | Still needs confirmation? |
 | --- | --- | --- | --- |
 | A1 | Display name **“Ibrahim Ahmad Rufa'i”**, monogram **“IA”** | Your correction | No |
-| A2 | Site URL `https://khaleelu9.github.io` (placeholder) | Existing config | Yes — publishing decision |
+| A2 | Site URL `https://khaleelu9.github.io` — now live, not a placeholder | Published 30 Nov 2026 | No |
 | A3 | Location **“Kaduna State, Nigeria”**, WAT (UTC+1) | CV | No |
 | A4 | Primary email **`iahmadrufai635@gmail.com`** | Confirmed 30 Nov 2026 | No |
 | A5 | The old spelling `iahmadruai635@gmail.com` was removed from the whole site | 30 Nov 2026 | No |
@@ -32,7 +32,7 @@ below are grouped by impact.
 | A14 | No photograph is used; the orbit/monogram identity stands in | Design choice | Yes |
 | A15 | Jabir Social Research is described as under development, not released | Earlier profile | No |
 | A16 | British English spelling is used throughout | Design choice | Optional |
-| A17 | Site is **not published** and no domain has been registered | Repo state | Yes — authorisation needed |
+| A17 | Site **is published** at https://khaleelu9.github.io; no custom domain registered | 30 Nov 2026 | No |
 
 If any of these are wrong, tell me the correction and I will update `src/data/site.ts`.
 
@@ -205,14 +205,19 @@ Other open questions:
 
 ---
 
-## 10. Domain and publishing
+## 10. Domain and publishing — published 30 Nov 2026
 
-1. Do you already own a domain? If yes, which one?
-2. Preferred final address: `khaleelu9.github.io`, a custom domain, or both?
-3. Which GitHub repository name should hold the site — `khaleelu9.github.io` or something else?
-4. Do you authorise me to create the repository, push the code and enable GitHub Pages?
-   Nothing has been published yet.
-5. Analytics? Current recommendation: none. If yes, privacy-friendly and cookie-free only.
+**Done:** the site is live at **https://khaleelu9.github.io** with GitHub Pages.
+
+- Repository: `https://github.com/Khaleelu9/khaleelu9.github.io` (public, free Pages)
+- Every push to `main` rebuilds and redeploys through `.github/workflows/deploy.yml`
+- Pages source is set to **GitHub Actions**, not the legacy branch build
+- All 10 pages, the sitemap, `robots.txt`, the OG image and the favicon return 200
+
+Still open:
+
+1. Do you already own a domain, or would you like a custom one later?
+2. Analytics? Current recommendation: none. If yes, privacy-friendly and cookie-free only.
 
 ---
 
