@@ -19,8 +19,8 @@ below are grouped by impact.
 | A1 | Display name **“Ibrahim Ahmad Rufa'i”**, monogram **“IA”** | Your correction | No |
 | A2 | Site URL `https://khaleelu9.github.io` (placeholder) | Existing config | Yes — publishing decision |
 | A3 | Location **“Kaduna State, Nigeria”**, WAT (UTC+1) | CV | No |
-| A4 | Primary email **`iahmadruai635@gmail.com`** | Your message | **Yes — see section 7** |
-| A5 | CV email **`iahmadrufai635@gmail.com`** is also shown on `/cv` | CV | **Yes — see section 7** |
+| A4 | Primary email **`iahmadrufai635@gmail.com`** | Confirmed 30 Nov 2026 | No |
+| A5 | The old spelling `iahmadruai635@gmail.com` was removed from the whole site | 30 Nov 2026 | No |
 | A6 | Phone **`0913 085 2020`** | CV | No — remove if you do not want it public |
 | A7 | LinkedIn `linkedin.com/in/ibrahim-ahmad-rufai-749138383` | CV | No |
 | A8 | Hypa Intelligence contract, May 2026 – present | CV | No |
@@ -160,19 +160,14 @@ legally authorised to work as a contractor in Nigeria.
 
 ---
 
-## 7. Contact details — action needed
+## 7. Contact details — resolved
 
-There is a spelling conflict:
+**Resolved 30 Nov 2026.** The CV spelling is the correct one:
 
-- You typed **`iahmadruai635@gmail.com`**. This is currently the primary address on the site,
-  footer, privacy/terms pages and structured data.
-- The CV lists **`iahmadrufai635@gmail.com`**. This is shown on `/cv` as “on CV” so no CV
-  information is lost.
+- **`iahmadrufai635@gmail.com`** is now the single address on the site, footer, privacy/terms
+  pages, structured data and `/cv`.
+- The earlier spelling `iahmadruai635@gmail.com` has been removed everywhere.
 - Phone `0913 085 2020` and the LinkedIn profile are published because they are on the CV.
-
-**Please confirm which email address is correct.** I will then keep only that one and remove the
-other from the site. If the CV spelling is the right one, I will update `site.email` and delete
-`site.cvEmail` from `src/data/site.ts`.
 
 Other open questions:
 

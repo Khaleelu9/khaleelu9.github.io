@@ -25,10 +25,8 @@ export const site = {
   url: 'https://khaleelu9.github.io',
   github: 'https://github.com/Khaleelu9',
   githubHandle: 'Khaleelu9',
-  /** Confirmed in the user's message; see PROFILE_QUESTIONS.md for the CV spelling mismatch. */
-  email: 'iahmadruai635@gmail.com',
-  /** Printed on the CV. Kept separate until the spelling difference is confirmed. */
-  cvEmail: 'iahmadrufai635@gmail.com',
+  /** Confirmed 30 Nov 2026: this is the single public address. */
+  email: 'iahmadrufai635@gmail.com',
   /** Published because it is listed on the CV. */
   phone: '0913 085 2020',
   phoneHref: 'tel:+2349130852020',
